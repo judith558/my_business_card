@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Card</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+
+background:linear-gradient(-45deg,#1e3a8a,#9333ea,#2563eb,#6d28d9);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+.card-container{
+perspective:1000px;
+cursor:pointer;
+}
+
+.card{
+width:340px;
+height:440px;
+position:relative;
+transform-style:preserve-3d;
+transition:transform 0.8s;
+background:rgba(255,255,255,0.1);
+border-radius:20px;
+}
+
+.flip{
+transform:rotateY(180deg);
+}
+
+.face{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+padding:30px;
+text-align:center;
+backface-visibility:hidden;
+box-shadow:0 15px 30px rgba(0,0,0,0.25);
+color:#fff;
+}
+
+.back{
+transform:rotateY(180deg);
+}
+
+img{
+width:130px;
+height: 130px;
+border-radius:50%;
+padding: 4px;
+margin: auto;
+}
+
+.role{
+color:#2563eb;
+font-weight:bold;
+}
+
+.icons{
+margin-top:20px;
+}
+
+.icons a{
+font-size:28px;
+margin:0 10px;
+color:#333;
+transition:0.3s;
+}
+
+.icons a:hover{
+color:#2563eb;
+transform:scale(1.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App(){
+
+const [flipped, setFlipped] = React.useState(false)
+
+function handleFlip(){
+  setFlipped(!flipped)
+}
+
+return(
+
+<div className="card-container" onClick={handleFlip}>
+
+<div className={flipped ? "card flip" : "card"}>
+
+<div className="face front">
+
+<img src="image-49.jpg"/>
+
+<h2>So Fia</h2>
+
+<p className="role">Frontend Web Developer</p>
+
+<p>Nigeria</p>
+
+<p><small>Click card to see contact</small></p>
+
+</div>
+
+<div className="face back">
+
+<h2>Contact Me</h2>
+
+<p>Email: judithonyinyechi558@email.com</p>
+
+<p>Phone: +234 7042 726 863</p>
+
+<div className="icons">
+
+<a href="https://github.com">
+<i className="fa-brands fa-github"></i>
+</a>
+
+<a href="https://linkedin.com">
+<i className="fa-brands fa-linkedin"></i>
+</a>
+
+<a href="https://twitter.com">
+<i className="fa-brands fa-twitter"></i>
+</a>
+
+</div>
+
+<p><small>Click card to go back</small></p>
+
+</div>
+
+</div>
+
+</div>
+
+)
+
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"))
+root.render(<App/>)
+
+</script>
+
+</body>
+</html>
